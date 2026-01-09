@@ -1,0 +1,37 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <br />
+    <br />
+
+    @if(Model.StartupWarnings.Count > 0)
+    {
+        <h2>Startup Warnings</h2>
+        <ul style="list-style-type: none;">
+            @foreach(var warning in Model.StartupWarnings)
+            {
+                <li>@warning</li>
+            }
+        </ul>
+        <br />
+        <br />
+    }
+
+    @if (Model.StartupErrors.Count > 0)
+    {
+        <h2>Startup Errors</h2>
+        <ul style="list-style-type: none;">
+            @foreach (var error in Model.StartupErrors)
+            {
+                <li>@error</li>
+            }
+        </ul>
+    }
+
+</div>
